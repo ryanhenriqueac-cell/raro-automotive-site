@@ -48,12 +48,19 @@ export const empresa: Empresa = {
   whatsapp: { numero: "5531997851561", exibicao: "(31) 99785-1561" },
   telefone: null,
   email: null,
-  endereco: null,
+  // Endereço informado pelo proprietário em 11/12/2026.
+  endereco: {
+    rua: "R. Gustavo da Silveira, 1000",
+    bairro: "Horto Florestal",
+    cidade: "Belo Horizonte",
+    uf: "MG",
+    cep: "31035-200",
+  },
   horarios: null,
-  mapaLink: null,
-  mapaEmbed: null,
+  mapaLink: "https://www.google.com/maps/search/?api=1&query=R.+Gustavo+da+Silveira,+1000+-+Horto+Florestal,+Belo+Horizonte+-+MG,+31035-200",
+  mapaEmbed: "https://www.google.com/maps?q=R.+Gustavo+da+Silveira,+1000+-+Horto+Florestal,+Belo+Horizonte+-+MG,+31035-200&output=embed",
   avaliarGoogle: null,
-  regiao: null,
+  regiao: "Belo Horizonte",
   razaoSocial: null,
   cnpj: null,
 };

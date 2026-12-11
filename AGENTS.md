@@ -5,7 +5,7 @@ Leia antes de mudar algo: este arquivo, `docs/PROGRESS.md` e o documento do assu
 ## Regras que não se quebram
 
 1. **Nunca inventar dados**: endereço, telefone, horário, preço, avaliação, certificação, equipamento, tempo de mercado. Sem confirmação, o campo fica `null` ou a lista fica vazia.
-2. **Logo intocável**: usar só `public/marca/raro-automotive.png`, sempre sobre fundo escuro. Não redesenhar, não recolorir, não usar o monograma RR.
+2. **Logo intocável**: usar só `public/marca/raro-automotive.png`, sempre sobre fundo escuro. Não redesenhar, não recolorir, não usar o monograma RR no conteúdo (exceção: ícone da aba, ver `docs/BRANDING.md`).
 3. **Serviço não confirmado** fica `pendente` em `src/data/servicos.ts`.
 4. **Não sugerir vínculo** com montadoras nem posicionar a RARO como oficina só para carros de luxo.
 5. **Busca e entrega**: nunca anunciar como gratuita.

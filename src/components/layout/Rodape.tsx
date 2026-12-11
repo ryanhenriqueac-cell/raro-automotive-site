@@ -3,8 +3,8 @@ import { navegacao, rotaAgendar } from "@/config/navegacao";
 import { empresa } from "@/config/empresa";
 import { redes } from "@/config/redes";
 import { categorias } from "@/data/servicos";
-import { haFotosProvisorias } from "@/data/fotos";
 import { linkWhatsApp, mensagens } from "@/lib/whatsapp";
+import { MapPin } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { IconeInstagram, IconeWhatsApp, IconeYouTube } from "@/components/ui/IconesRedes";
 
@@ -73,26 +73,48 @@ export function Rodape() {
                 </a>
               </li>
             )}
+            <li>
+              <Link href="/politica-de-privacidade" className={elo}>
+                Política de privacidade
+              </Link>
+            </li>
           </ul>
+          {empresa.endereco && (
+            <div className="mt-6">
+              <a
+                href={empresa.mapaLink ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex gap-2.5 text-white/80 hover:text-white hover:underline underline-offset-4"
+              >
+                <MapPin size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-laranja" />
+                <span>
+                  {empresa.endereco.rua} - {empresa.endereco.bairro}
+                  <br />
+                  {empresa.endereco.cidade} - {empresa.endereco.uf},{" "}
+                  <span className="whitespace-nowrap">{empresa.endereco.cep}</span>
+                </span>
+              </a>
+              {empresa.mapaEmbed && (
+                <iframe
+                  src={empresa.mapaEmbed}
+                  title="Mapa com a localização da RARO Automotive"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="mt-4 h-48 w-full rounded-md border-0"
+                />
+              )}
+            </div>
+          )}
         </div>
       </div>
 
       <div className="border-t border-white/15">
         <div className="miolo">
-          <div className="flex flex-col gap-x-8 gap-y-2 py-6 pr-16 text-sm text-white/70 sm:flex-row sm:flex-wrap">
-            <p>
-              © {new Date().getFullYear()} {empresa.razaoSocial ?? empresa.nome}. Todos os direitos reservados.
-              {empresa.cnpj && ` CNPJ ${empresa.cnpj}.`}
-            </p>
-            <Link href="/politica-de-privacidade" className="underline underline-offset-4 hover:text-white">
-              Política de privacidade
-            </Link>
-            {haFotosProvisorias && (
-              <Link href="/creditos" className="underline underline-offset-4 hover:text-white">
-                Fotografias ilustrativas: créditos
-              </Link>
-            )}
-          </div>
+          <p className="px-16 py-6 text-center text-sm text-white/70">
+            © {new Date().getFullYear()} {empresa.razaoSocial ?? empresa.nome}. Todos os direitos reservados.
+            {empresa.cnpj && ` CNPJ ${empresa.cnpj}.`}
+          </p>
         </div>
       </div>
     </footer>

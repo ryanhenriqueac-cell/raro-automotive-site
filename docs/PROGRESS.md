@@ -8,14 +8,15 @@ Todas as páginas, agendamento em quatro etapas com WhatsApp, `/links`, galeria 
 ## Confirmado pelo proprietário
 - WhatsApp (31) 99785-1561.
 - Orientações das seis luzes do painel (`src/data/luzes.ts`).
-- Domínio raroautomotive.com.br (Registro.br). Hospedagem: GitHub Pages.
+- Domínio raroautomotive.com.br (Registro.br). Hospedagem: GitHub Pages. No ar desde 11/12/2026.
+- Endereço: R. Gustavo da Silveira, 1000 - Horto Florestal, Belo Horizonte - MG, 31035-200.
+- Ícone da aba com "RR" laranja.
 
 ## Pendente: depende da RARO (pode entrar depois de publicado)
 
 | Item | Onde |
 |---|---|
-| Endereço, horário, e-mail, mapa, link de avaliação, CNPJ | `src/config/empresa.ts` |
-| Região de atendimento (SEO local) | `empresa.regiao` |
+| Horário, e-mail, link de avaliação, CNPJ | `src/config/empresa.ts` |
 | Confirmar os serviços marcados como pendentes | `src/data/servicos.ts` |
 | Logo vetorial | `docs/BRANDING.md` |
 | Fotos reais | `src/data/fotos.ts` |

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { necessidades } from "@/data/necessidades";
 import { FaixaNecessidades } from "./FaixaNecessidades";
 
@@ -14,7 +15,11 @@ export function Necessidades() {
         </p>
       </div>
       <FaixaNecessidades itens={necessidades} />
-      <p className="miolo mt-5 text-sm text-white/70">Fotos ilustrativas.</p>
+      <p className="miolo mt-5 text-sm text-white/70">
+        <Link href="/creditos" className="underline-offset-4 hover:text-white hover:underline">
+          Fotos ilustrativas: créditos
+        </Link>
+      </p>
     </section>
   );
 }

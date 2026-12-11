@@ -1,5 +1,11 @@
 # Histórico
 
+## 0.6.0 — 11/12/2026
+- Site no ar em https://raroautomotive.com.br (GitHub Pages, HTTPS).
+- Endereço informado pelo proprietário: R. Gustavo da Silveira, 1000 - Horto Florestal, BH. Mapa do Google no rodapé, barra de endereço no topo e dados estruturados `AutoRepair`.
+- Rodapé: direitos centralizados; Política de privacidade na coluna Contato; link de créditos das fotos movido para a legenda da faixa de serviços.
+- Ícone da aba: "RR" laranja (as letras R da logo oficial) sobre círculo marinho, a pedido do proprietário.
+
 ## 0.5.0 — 11/12/2026
 - Pronto para o GitHub Pages: export estático, `public/CNAME`, publicação automática pelo GitHub Actions e reconstrução mensal.
 - Endereços com barra no final (`trailingSlash`); `rotaAgendar` é `/agendar/`.

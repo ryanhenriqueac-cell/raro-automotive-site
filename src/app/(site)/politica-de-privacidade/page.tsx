@@ -34,6 +34,10 @@ export default function Privacidade() {
             Este site não usa cookies de publicidade nem ferramentas de análise de visitas. Se isso mudar, esta página
             será atualizada e pediremos o seu consentimento quando necessário.
           </p>
+          <p>
+            O mapa com a nossa localização é fornecido pelo Google Maps, que pode registrar a sua visita conforme a
+            política de privacidade do Google.
+          </p>
           <h2 className="titulo titulo-m text-marinho">Seus direitos</h2>
           <p>
             Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus

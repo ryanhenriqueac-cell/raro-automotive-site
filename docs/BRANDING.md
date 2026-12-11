@@ -37,3 +37,6 @@ Direta, honesta e apaixonada por carros. Frases curtas. Explica sem jargão. Nã
 ## Fotos
 
 As atuais são provisórias, do Wikimedia Commons. Autor e licença ficam em `src/data/fotos.ts` e aparecem em `/creditos`; licenças CC BY e CC BY-SA exigem esse crédito. Mostrar carros atuais (pedido da RARO), sem placa. Para as reais: luz lateral, fundo limpo, detalhe de mãos, ferramentas e carro; horizontal, 2000px ou mais; carros comuns e especiais; sem placas visíveis.
+
+## Ícone da aba
+`src/app/icon.png` e `apple-icon.png`: as duas letras R laranja recortadas da logo oficial, sem redesenho, sobre marinho `#002449`. Exceção pedida pelo proprietário em 11/12/2026; a logo completa continua sendo a única marca no conteúdo.
