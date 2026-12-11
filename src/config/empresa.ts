@@ -56,7 +56,11 @@ export const empresa: Empresa = {
     uf: "MG",
     cep: "31035-200",
   },
-  horarios: null,
+  // Informado pelo proprietário em 11/12/2026. Domingo fechado.
+  horarios: [
+    { dias: [1, 2, 3, 4, 5], rotulo: "Segunda a sexta", abre: "08:00", fecha: "18:00" },
+    { dias: [6], rotulo: "Sábado", abre: "08:00", fecha: "14:00" },
+  ],
   mapaLink: "https://www.google.com/maps/search/?api=1&query=R.+Gustavo+da+Silveira,+1000+-+Horto+Florestal,+Belo+Horizonte+-+MG,+31035-200",
   mapaEmbed: "https://www.google.com/maps?q=R.+Gustavo+da+Silveira,+1000+-+Horto+Florestal,+Belo+Horizonte+-+MG,+31035-200&output=embed",
   avaliarGoogle: null,

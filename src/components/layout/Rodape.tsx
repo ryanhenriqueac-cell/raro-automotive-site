@@ -5,6 +5,7 @@ import { redes } from "@/config/redes";
 import { categorias } from "@/data/servicos";
 import { linkWhatsApp, mensagens } from "@/lib/whatsapp";
 import { MapPin } from "lucide-react";
+import { formatarHora } from "@/lib/horario";
 import { Logo } from "@/components/ui/Logo";
 import { IconeInstagram, IconeWhatsApp, IconeYouTube } from "@/components/ui/IconesRedes";
 
@@ -95,6 +96,15 @@ export function Rodape() {
                   <span className="whitespace-nowrap">{empresa.endereco.cep}</span>
                 </span>
               </a>
+              {empresa.horarios && (
+                <ul className="mt-3 ml-[1.875rem] text-sm text-white/70">
+                  {empresa.horarios.map((h) => (
+                    <li key={h.rotulo}>
+                      {h.rotulo}: {formatarHora(h.abre)} às {formatarHora(h.fecha)}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {empresa.mapaEmbed && (
                 <iframe
                   src={empresa.mapaEmbed}

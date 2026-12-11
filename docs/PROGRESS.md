@@ -11,12 +11,13 @@ Todas as páginas, agendamento em quatro etapas com WhatsApp, `/links`, galeria 
 - Domínio raroautomotive.com.br (Registro.br). Hospedagem: GitHub Pages. No ar desde 11/12/2026.
 - Endereço: R. Gustavo da Silveira, 1000 - Horto Florestal, Belo Horizonte - MG, 31035-200.
 - Ícone da aba com "RR" laranja.
+- Horário: segunda a sexta 8h às 18h; sábado 8h às 14h; domingo fechado.
 
 ## Pendente: depende da RARO (pode entrar depois de publicado)
 
 | Item | Onde |
 |---|---|
-| Horário, e-mail, link de avaliação, CNPJ | `src/config/empresa.ts` |
+| E-mail, link de avaliação, CNPJ | `src/config/empresa.ts` |
 | Confirmar os serviços marcados como pendentes | `src/data/servicos.ts` |
 | Logo vetorial | `docs/BRANDING.md` |
 | Fotos reais | `src/data/fotos.ts` |

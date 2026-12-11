@@ -30,5 +30,17 @@ export function situacao(horarios: Horario[], instante: number) {
   const aberto = turnos.find((h) => hora >= h.abre && hora < h.fecha);
   if (aberto) return { aberto: true, texto: `Aberto agora, fecha às ${formatarHora(aberto.fecha)}` };
   const maisTarde = turnos.filter((h) => hora < h.abre).sort((a, b) => a.abre.localeCompare(b.abre))[0];
-  return { aberto: false, texto: maisTarde ? `Fechado, abre às ${formatarHora(maisTarde.abre)}` : "Fechado agora" };
+  if (maisTarde) return { aberto: false, texto: `Fechado, abre às ${formatarHora(maisTarde.abre)}` };
+  // Próximo dia com expediente.
+  for (let i = 1; i <= 7; i++) {
+    const d = (dia + i) % 7;
+    const primeiro = horarios.filter((h) => h.dias.includes(d)).sort((a, b) => a.abre.localeCompare(b.abre))[0];
+    if (primeiro) {
+      const quando = i === 1 ? "amanhã" : nomesDias[d];
+      return { aberto: false, texto: `Fechado, abre ${quando} às ${formatarHora(primeiro.abre)}` };
+    }
+  }
+  return { aberto: false, texto: "Fechado agora" };
 }
+
+const nomesDias = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];

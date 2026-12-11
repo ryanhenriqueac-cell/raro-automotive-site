@@ -97,6 +97,12 @@ export default function Contato() {
                     </dd>
                   </div>
                 ))}
+                {!horarios.some((h) => h.dias.includes(0)) && (
+                  <div className="flex justify-between gap-6 border-b border-marinho/20 py-3">
+                    <dt>Domingo</dt>
+                    <dd className="font-semibold">Fechado</dd>
+                  </div>
+                )}
               </dl>
             )}
           </div>

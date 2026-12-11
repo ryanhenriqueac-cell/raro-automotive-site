@@ -4,7 +4,8 @@ import { seo } from "@/config/seo";
 
 /** JSON-LD só com dados reais. Vira AutoRepair quando houver endereço. */
 export function DadosEstruturados() {
-  const { endereco, whatsapp, telefone, email } = empresa;
+  const { endereco, whatsapp, telefone, email, horarios } = empresa;
+  const nomesDias = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const dados = {
     "@context": "https://schema.org",
     "@type": endereco ? "AutoRepair" : "Organization",
@@ -18,6 +19,12 @@ export function DadosEstruturados() {
     email: email ?? undefined,
     areaServed: empresa.regiao ?? undefined,
     hasMap: empresa.mapaLink ?? undefined,
+    openingHoursSpecification: horarios?.map((h) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: h.dias.map((d) => nomesDias[d]),
+      opens: h.abre,
+      closes: h.fecha,
+    })),
     address: endereco
       ? {
           "@type": "PostalAddress",

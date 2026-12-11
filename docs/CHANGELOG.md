@@ -1,6 +1,7 @@
 # Histórico
 
 ## 0.6.0 — 11/12/2026
+- Horário: segunda a sexta 8h às 18h, sábado 8h às 14h. Topo mostra "Aberto agora" ou quando abre; rodapé, Contato e dados estruturados mostram o horário.
 - Site no ar em https://raroautomotive.com.br (GitHub Pages, HTTPS).
 - Endereço informado pelo proprietário: R. Gustavo da Silveira, 1000 - Horto Florestal, BH. Mapa do Google no rodapé, barra de endereço no topo e dados estruturados `AutoRepair`.
 - Rodapé: direitos centralizados; Política de privacidade na coluna Contato; link de créditos das fotos movido para a legenda da faixa de serviços.
