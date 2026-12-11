@@ -4,8 +4,6 @@ import { empresa } from "@/config/empresa";
 import { redes } from "@/config/redes";
 import { categorias } from "@/data/servicos";
 import { linkWhatsApp, mensagens } from "@/lib/whatsapp";
-import { MapPin } from "lucide-react";
-import { formatarHora } from "@/lib/horario";
 import { Logo } from "@/components/ui/Logo";
 import { IconeInstagram, IconeWhatsApp, IconeYouTube } from "@/components/ui/IconesRedes";
 
@@ -80,41 +78,14 @@ export function Rodape() {
               </Link>
             </li>
           </ul>
-          {empresa.endereco && (
-            <div className="mt-6">
-              <a
-                href={empresa.mapaLink ?? undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex gap-2.5 text-white/80 hover:text-white hover:underline underline-offset-4"
-              >
-                <MapPin size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-laranja" />
-                <span>
-                  {empresa.endereco.rua} - {empresa.endereco.bairro}
-                  <br />
-                  {empresa.endereco.cidade} - {empresa.endereco.uf},{" "}
-                  <span className="whitespace-nowrap">{empresa.endereco.cep}</span>
-                </span>
-              </a>
-              {empresa.horarios && (
-                <ul className="mt-3 ml-[1.875rem] text-sm text-white/70">
-                  {empresa.horarios.map((h) => (
-                    <li key={h.rotulo}>
-                      {h.rotulo}: {formatarHora(h.abre)} às {formatarHora(h.fecha)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {empresa.mapaEmbed && (
-                <iframe
-                  src={empresa.mapaEmbed}
-                  title="Mapa com a localização da RARO Automotive"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="mt-4 h-48 w-full rounded-md border-0"
-                />
-              )}
-            </div>
+          {empresa.mapaEmbed && (
+            <iframe
+              src={empresa.mapaEmbed}
+              title="Mapa com a localização da RARO Automotive"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="mt-6 h-48 w-full rounded-md border-0"
+            />
           )}
         </div>
       </div>
