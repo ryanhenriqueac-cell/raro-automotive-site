@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+/* Cores extraídas da logo oficial. Ver docs/BRANDING.md */
+@theme {
+  --color-marinho: #002449;
+  --color-marinho-fundo: #001830;
+  --color-marinho-claro: #0d3a66;
+  --color-laranja: #ed6b35;
+  --color-laranja-claro: #f58a5a;
+  --color-creme: #f6e2c4;
+  --color-papel: #fdfbf8;
+  --color-grafite: #15191e;
+  --font-display: var(--fonte-display), sans-serif;
+  --font-sans: var(--fonte-texto), system-ui, sans-serif;
+  --breakpoint-xl: 76rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-papel);
+    color: var(--color-grafite);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-laranja);
+    outline-offset: 4px;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-laranja);
+    color: var(--color-marinho);
+  }
+}
+
+@layer components {
+  .miolo {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .secao {
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  }
+
+  /* Títulos: Saira expandida e inclinada, parente do "AUTOMOTIVE" da logo. */
+  .titulo {
+    font-family: var(--font-display);
+    font-stretch: 122%;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .titulo-hero {
+    font-size: clamp(2.45rem, 6.4vw, 6rem);
+  }
+  .titulo-g {
+    font-size: clamp(2rem, 4.2vw, 3.9rem);
+  }
+  .titulo-m {
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    line-height: 1.1;
+  }
+  .titulo-p {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  /* Botões em paralelogramo: mesma inclinação das barras da logo. */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.9rem;
+    font-family: var(--font-display);
+    font-stretch: 106%;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--btn-texto);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 4px;
+    transform: skewX(-14deg);
+    background: var(--btn-fundo);
+    border: 2px solid var(--btn-borda, var(--btn-fundo));
+    transition:
+      background 0.25s,
+      border-color 0.25s;
+  }
+  .btn svg {
+    flex: none;
+    transition: transform 0.25s;
+  }
+  .btn:hover svg:last-child:not(:first-child) {
+    transform: translateX(4px);
+  }
+  .btn-laranja {
+    --btn-fundo: var(--color-laranja);
+    --btn-texto: var(--color-marinho-fundo);
+  }
+  .btn-laranja:hover {
+    --btn-fundo: var(--color-laranja-claro);
+  }
+  .btn-marinho {
+    --btn-fundo: var(--color-marinho);
+    --btn-texto: #fff;
+  }
+  .btn-marinho:hover {
+    --btn-fundo: var(--color-marinho-claro);
+  }
+  .btn-contorno {
+    --btn-fundo: transparent;
+    --btn-borda: currentColor;
+    --btn-texto: inherit;
+  }
+  .btn-contorno:hover {
+    --btn-fundo: rgb(127 127 127 / 0.18);
+  }
+
+  .barras {
+    display: inline-flex;
+    gap: 0.28em;
+  }
+  .barras i {
+    width: 0.5em;
+    height: 1em;
+    border-radius: 0.12em;
+    transform: skewX(-16deg);
+    background: var(--color-laranja);
+  }
+
+  .elo {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-laranja);
+    text-underline-offset: 0.3em;
+    font-weight: 600;
+  }
+  .elo:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  .campo {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #8b95a1;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--color-grafite);
+  }
+  .campo:focus {
+    outline: 3px solid var(--color-laranja);
+    outline-offset: 1px;
+    border-color: var(--color-marinho);
+  }
+  .campo[aria-invalid="true"] {
+    border-color: #b3261e;
+  }
+
+  .paineis {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* Três painéis de serviço, inclinados como as três barras da logo. */
+  .painel-servico {
+    position: relative;
+    overflow: hidden;
+    min-height: 11.5rem;
+    border-radius: 6px;
+    display: flex;
+    color: #fff;
+  }
+  .painel-fundo {
+    position: absolute;
+    inset: 0;
+  }
+  @media (min-width: 64rem) {
+    .paineis {
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: -3.5rem;
+    }
+    .painel-servico {
+      flex: 1;
+      min-height: 26rem;
+      transform: skewX(-7deg);
+      border-radius: 6px;
+      transition: flex-grow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .painel-servico:hover,
+    .painel-servico:focus-visible {
+      flex-grow: 1.45;
+    }
+    .painel-fundo {
+      inset: 0 -4rem;
+      transform: skewX(7deg);
+    }
+    .painel-servico .painel-texto {
+      transform: skewX(7deg);
+      padding-inline: 4.25rem 2.5rem;
+    }
+  }
+}
+
+/* Abertura: três barras deslizam e revelam a fotografia. */
+.abertura i {
+  position: absolute;
+  inset-block: -5%;
+  width: 46%;
+  background: var(--color-marinho);
+  transform: skewX(-16deg);
+  animation: abrir 0.9s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+.abertura i:nth-child(1) {
+  left: -12%;
+  animation-delay: 0.25s;
+}
+.abertura i:nth-child(2) {
+  left: 30%;
+  animation-delay: 0.12s;
+}
+.abertura i:nth-child(3) {
+  left: 72%;
+}
+@keyframes abrir {
+  to {
+    transform: skewX(-16deg) translateX(40%) scaleX(0);
+    visibility: hidden;
+  }
+}
+
+/* Luzes do painel */
+.luz svg {
+  color: var(--luz);
+  opacity: 0.55;
+  transition:
+    opacity 0.25s,
+    filter 0.25s;
+}
+.luz:hover svg,
+.luz[aria-pressed="true"] svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 9px var(--luz));
+}
+.luz[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 -3px 0 var(--luz);
+}
+.luz:focus-visible {
+  outline-offset: -4px;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+.etapa-entra {
+  animation: surgir 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Entrada durante a rolagem, sem JavaScript. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .revelar {
+      animation: surgir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .abertura {
+    display: none;
+  }
+}
+
+/* Faixa que passa para o lado: sem barra de rolagem visível. */
+.faixa {
+  scrollbar-width: none;
+}
+.faixa::-webkit-scrollbar {
+  display: none;
+}
+
+/* Três barras da logo, grandes, atrás do painel da marca. */
+.painel-marca-barras {
+  position: absolute;
+  inset: 36% -30% -14% 46%;
+  z-index: -1;
+  display: flex;
+  gap: 6%;
+  transform: skewX(-16deg);
+}
+@media (max-width: 40rem) {
+  .painel-marca-barras {
+    inset: 22% -55% -14% 66%;
+  }
+}
+.painel-marca-barras i {
+  flex: 1;
+  border-radius: 0.9rem;
+  background: var(--color-laranja);
+}
+.painel-marca-barras i:nth-child(2) {
+  opacity: 0.75;
+}
+.painel-marca-barras i:nth-child(3) {
+  opacity: 0.5;
+}
